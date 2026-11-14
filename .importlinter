@@ -13,6 +13,8 @@ name = Modules may reach each other ONLY through contracts.py
 type = forbidden
 source_modules =
     modules.placement
+    modules.employee_leave
+    modules.quiz
     modules.directory
     modules.accesscontrol
 forbidden_modules =
@@ -21,6 +23,16 @@ forbidden_modules =
     modules.placement.selectors
     modules.placement.api
     modules.placement.domain
+    modules.employee_leave.models
+    modules.employee_leave.services
+    modules.employee_leave.api
+    modules.employee_leave.domain
+    modules.quiz.models
+    modules.quiz.services
+    modules.quiz.selectors
+    modules.quiz.api
+    modules.quiz.domain
+    modules.quiz.machines
     modules.directory.models
     modules.directory.services
     modules.directory.api
@@ -38,6 +50,9 @@ type = forbidden
 source_modules =
 # Every module's domain, not just the first one written.
     modules.placement.domain
+    modules.employee_leave.domain
+    modules.quiz.domain
+    modules.quiz.machines
 forbidden_modules =
     django
     rest_framework
@@ -66,3 +81,22 @@ layers =
     modules.placement.selectors
     modules.placement.models
     modules.placement.domain
+
+[importlinter:contract:employee_leave-layers]
+name = Layering inside employee_leave
+type = layers
+layers =
+    modules.employee_leave.api
+    modules.employee_leave.services
+    modules.employee_leave.models
+    modules.employee_leave.domain
+
+[importlinter:contract:quiz-layers]
+name = Layering inside quiz
+type = layers
+layers =
+    modules.quiz.api
+    modules.quiz.services
+    modules.quiz.selectors
+    modules.quiz.models
+    modules.quiz.domain

@@ -2,12 +2,16 @@ import os
 
 from celery import Celery
 
+from modules.employee_leave.schedule import BEAT_SCHEDULE as ELM_SCHEDULE
+from modules.employee_leave.schedule import TASK_ROUTES as ELM_ROUTES
 from modules.placement.schedule import (
     BEAT_SCHEDULE as PLACEMENT_SCHEDULE,
 )
 from modules.placement.schedule import (
     TASK_ROUTES as PLACEMENT_ROUTES,
 )
+from modules.quiz.schedule import BEAT_SCHEDULE as QUIZ_SCHEDULE
+from modules.quiz.schedule import TASK_ROUTES as QUIZ_ROUTES
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.dev")
 app = Celery("fusion_integrated")
@@ -15,5 +19,5 @@ app.config_from_object("django.conf:settings", namespace="CELERY")
 app.autodiscover_tasks()
 
 # Each module owns its timers; this only merges them, so modules stay removable.
-app.conf.beat_schedule = {**PLACEMENT_SCHEDULE}
-app.conf.task_routes = {**PLACEMENT_ROUTES}
+app.conf.beat_schedule = {**PLACEMENT_SCHEDULE, **ELM_SCHEDULE, **QUIZ_SCHEDULE}
+app.conf.task_routes = {**PLACEMENT_ROUTES, **ELM_ROUTES, **QUIZ_ROUTES}
